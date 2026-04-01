@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -28,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.listaslazy.model.Game
 import com.example.listaslazy.repository.getAllGames
+import com.example.listaslazy.repository.getGamesByStudio
 
 @Composable
 fun GameScreen(modifier: Modifier = Modifier){
@@ -36,7 +39,7 @@ fun GameScreen(modifier: Modifier = Modifier){
     }
 
     var gamesList by remember {
-        mutableStateOf(getAllGames())
+        mutableStateOf(getGamesByStudio(""))
     }
     Column(
         modifier = modifier.fillMaxSize()
@@ -55,7 +58,9 @@ fun GameScreen(modifier: Modifier = Modifier){
             label = { Text( text = "Nome Estúdio")},
             trailingIcon = {
                 IconButton(
-                    onClick = {}
+                    onClick = {
+                        gamesList = getGamesByStudio(studio)
+                    }
                 ) {
                     Icon(
                         imageVector = Icons.Default.Search,
@@ -64,6 +69,12 @@ fun GameScreen(modifier: Modifier = Modifier){
                 }
             }
         )
+
+        LazyRow() {
+            items(gamesList){
+                StudioCard(it)
+            }
+        }
 
         LazyColumn() {
             items(gamesList) {
@@ -104,6 +115,23 @@ fun GameCard(game: Game) {
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Blue
+            )
+        }
+    }
+}
+@Composable
+fun StudioCard(game: Game){
+    Card(
+        modifier = Modifier.size(150.dp)
+            .padding(4.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = game.studio
             )
         }
     }
